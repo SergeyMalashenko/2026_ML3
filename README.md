@@ -38,7 +38,7 @@
 | 11 | 20.11.2026 | Модель «трансформер», часть 2 / Домашняя работа 5 | [Ноутбук](notebooks/11_gpt/seminar11_gpt.ipynb) · [Colab](https://colab.research.google.com/github/SergeyMalashenko/2026_ML3/blob/main/notebooks/11_gpt/seminar11_gpt.ipynb) · [Позиционные эксперименты](notebooks/11_gpt/seminar11_position_experiments.ipynb) · [Colab: эксперименты](https://colab.research.google.com/github/SergeyMalashenko/2026_ML3/blob/main/notebooks/11_gpt/seminar11_position_experiments.ipynb) · [Карта материалов](https://aloschilov.com/documents/seminar11/) |
 | 12 | 27.11.2026 | KAN и графовые нейронные сети / Домашняя работа 6 (бонус) | Будут добавлены |
 | 13 | 04.12.2026 | Эффективное обучение: квантизация и LoRA | [Ноутбук](notebooks/13_quant_lora/seminar13_quant_lora.ipynb) · [Colab](https://colab.research.google.com/github/SergeyMalashenko/2026_ML3/blob/main/notebooks/13_quant_lora/seminar13_quant_lora.ipynb) · [Файлы для запуска](https://github.com/SergeyMalashenko/2026_ML3/releases/tag/seminar13-opt-v1) |
-| 14 | 11.12.2026 | Модель Mamba | Будут добавлены |
+| 14 | 11.12.2026 | Модель Mamba | [Ноутбук](notebooks/14_mamba/seminar14_mamba.ipynb) · [Colab](https://colab.research.google.com/github/SergeyMalashenko/2026_ML3/blob/main/notebooks/14_mamba/seminar14_mamba.ipynb) |
 | — | — | RAG и мультиагентные системы (предварительно) | Будут добавлены |
 
 Ссылки на материалы будут добавляться по мере их публикации.

@@ -4,24 +4,24 @@
 Run from any directory:
     python notebooks/14_mamba/apply_colab_svg_patch.py
 
-The SVG assets are committed alongside this script. The raw GitHub URLs point
-to main so they work in Colab after this branch is merged.
+The SVG assets are committed alongside this script. Pin both images to the
+reviewed artwork revision so the notebook can be previewed before merge.
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
 NOTEBOOK = Path(__file__).with_name("seminar14_mamba.ipynb")
+ARTWORK_REVISION = "4623e78d9c111443a93e3e3dfb409d95f8bb8362"
 RAW = (
     "https://raw.githubusercontent.com/SergeyMalashenko/2026_ML3/"
-    "main/notebooks/14_mamba/assets/"
+    f"{ARTWORK_REVISION}/notebooks/14_mamba/assets/"
 )
 
 TITLE_MARKDOWN = [
     "# Семинар 14. HiPPO, модели в пространстве состояний и Mamba\n",
-    "\n",
-    "## Зачем нужна другая организация памяти?\n",
     "\n",
     "**ML3 · Семинар 14 · 9 декабря 2026**\n",
     "\n",
@@ -34,8 +34,9 @@ TITLE_MARKDOWN = [
 ]
 
 MAP_MARKDOWN = [
-    f"![Карта семинара: от зависимости от истории к проекции HiPPO, SSM и Mamba]"
-    f"({RAW}hippo-memory-map.svg)\n"
+    "[![Зачем нужна другая организация памяти? От зависимости от истории "
+    "к полному вниманию, состоянию фиксированной размерности и проекции HiPPO.]"
+    f"({RAW}hippo-memory-map.svg)]({RAW}hippo-memory-map.svg)\n"
 ]
 
 
@@ -45,6 +46,10 @@ def source_text(cell: dict) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=NOTEBOOK,
+                        help="Destination notebook (default: update the source in place)")
+    output = parser.parse_args().output
     data = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
     title_hits = []
     map_hits = []
@@ -66,12 +71,12 @@ def main() -> None:
 
     data["cells"][title_hits[0]]["source"] = TITLE_MARKDOWN
     data["cells"][map_hits[0]]["source"] = MAP_MARKDOWN
-    NOTEBOOK.write_text(
+    output.write_text(
         json.dumps(data, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
     print(
-        f"Updated {NOTEBOOK.name}: title cell {title_hits[0]}, "
+        f"Updated {output.name}: title cell {title_hits[0]}, "
         f"diagram cell {map_hits[0]}."
     )
 

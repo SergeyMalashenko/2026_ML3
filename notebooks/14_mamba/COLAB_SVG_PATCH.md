@@ -1,26 +1,19 @@
-# Colab-compatible SVG patch for Seminar 14
+# Seminar 14 · Colab artwork
 
-This patch replaces two Markdown cells that relied on embedded HTML/CSS:
+Open `seminar14_mamba_colab.ipynb` for the Markdown version. Its cover and memory map use two standalone SVG files. The map links to the full-size drawing for zooming. Both images are loaded from GitHub, so viewing this version needs a network connection.
 
-- the title/cover layout;
-- the four-stage "Why a different memory organization?" diagram.
+- `assets/mamba-banner.svg` keeps the title clear of the signal.
+- `assets/hippo-memory-map.svg` preserves the original four stages, all 21 TeX expressions, the input to Attention and the final seminar roadmap. Equations are vector outlines typeset with KaTeX. The source TeX is in the SVG labels. No math rendering extension or web font is required to display the drawing.
 
-They are replaced with ordinary Markdown headings, prose and image links to standalone SVG files. The mathematical and experimental notebook cells are not changed.
+The notebook and script pin the artwork to `4623e78d9c111443a93e3e3dfb409d95f8bb8362` so that they refer to the same images before and after merge. When changing the artwork, commit the assets first and update `ARTWORK_REVISION` in the script.
 
-## Files
+## Rebuild the Colab copy
 
-- `assets/mamba-banner.svg` — cover illustration.
-- `assets/hippo-memory-map.svg` — four-stage seminar map.
-- `apply_colab_svg_patch.py` — deterministic patch script.
-
-## Apply
-
-From the repository root, run:
+Run the following commands from the repository root. This preserves the canonical notebook.
 
 ```bash
-python notebooks/14_mamba/apply_colab_svg_patch.py
+cd notebooks/14_mamba
+python apply_colab_svg_patch.py --output seminar14_mamba_colab.ipynb
 ```
 
-The script verifies that exactly one expected title cell and one `hippo-map` cell exist before writing. It leaves all other notebook cells untouched.
-
-The image URLs point to `main`, so they resolve in Colab after this branch is merged into the default branch. For local Jupyter/VS Code, the assets are also present beside the notebook under `assets/`; the Markdown links can be changed to relative paths if preferred.
+Omitting `--output` applies the same change to the local canonical notebook in place, as in the original patch. The script checks that each source cell occurs exactly once. The two affected cells are the title and the map, at zero-based indices 2 and 3 in the reviewed version. All code, outputs and other cells stay unchanged.

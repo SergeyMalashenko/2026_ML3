@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1680" viewBox="0 0 1200 1680" role="img" aria-labelledby="title desc">
+<title id="title">Зачем нужна другая организация памяти?</title><desc id="desc">Четыре этапа: зависимость от истории, Transformer, состояние фиксированной размерности и проекция HiPPO.</desc>
+<defs><style>
+text{font-family:Arial,"DejaVu Sans",sans-serif;fill:#1e293b}.muted{fill:#64748b}.head{font-size:30px;font-weight:700}.body{font-size:24px}.small{font-size:20px}.math{font-family:"DejaVu Sans",Arial,sans-serif;font-size:30px}.num{font-size:24px;font-weight:700;fill:white}.card{fill:#fff;stroke:#0f766e;stroke-width:2.5}.tile{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1.5}.green{fill:#ecfdf5;stroke:#0f766e;stroke-width:2}.band{fill:#ccfbf1}.line{stroke:#315b68;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.arrow{stroke:#315b68;stroke-width:3;fill:none;marker-end:url(#arr)}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#315b68"/></marker></defs>
+<rect width="1200" height="1680" fill="#fff"/>
+<rect x="42" y="35" width="8" height="70" rx="4" fill="#0f9f8f"/>
+<text x="72" y="83" font-size="42" font-weight="700">Зачем нужна другая организация памяти?</text>
+<!-- card 1 -->
+<rect class="card" x="55" y="135" width="1090" height="220" rx="22"/>
+<rect x="75" y="155" width="1050" height="55" rx="15" class="band"/>
+<circle cx="112" cy="182" r="22" fill="#0f766e"/><text class="num" x="112" y="190" text-anchor="middle">01</text>
+<text class="head" x="155" y="193">Зависимость от истории</text>
+<rect class="tile" x="105" y="235" width="465" height="92" rx="14"/>
+<rect class="green" x="630" y="235" width="465" height="92" rx="14"/>
+<text class="body" x="337" y="268" text-anchor="middle">Без памяти</text><text class="math" x="337" y="307" text-anchor="middle">yₖ = f(uₖ)</text>
+<text class="body" x="862" y="268" text-anchor="middle">С памятью</text><text class="math" x="862" y="307" text-anchor="middle">yₖ = F(u₁, …, uₖ)</text>
+<path class="arrow" d="M600 356 V397"/>
+<!-- card 2 -->
+<rect class="card" x="55" y="410" width="1090" height="380" rx="22"/>
+<rect x="75" y="430" width="1050" height="55" rx="15" class="band"/>
+<circle cx="112" cy="457" r="22" fill="#0f766e"/><text class="num" x="112" y="465" text-anchor="middle">02</text>
+<text class="head" x="155" y="468">Transformer · память по позициям</text>
+<g class="body" text-anchor="middle">
+<rect class="tile" x="180" y="520" width="175" height="62" rx="12"/><text x="267" y="560">K₁, V₁</text>
+<rect class="tile" x="405" y="520" width="175" height="62" rx="12"/><text x="492" y="560">K₂, V₂</text>
+<text x="680" y="560" font-size="34">···</text>
+<rect class="tile" x="845" y="520" width="175" height="62" rx="12"/><text x="932" y="560">Kₖ, Vₖ</text>
+</g>
+<path class="line" d="M267 582 V610 H932 V582 M492 610 V630 M932 610 V630 M267 610 V630"/>
+<path class="arrow" d="M600 630 V648"/>
+<rect class="green" x="360" y="655" width="480" height="58" rx="13"/>
+<text class="body" x="600" y="693" text-anchor="middle">Attention(Qₖ, K, V)</text>
+<rect class="tile" x="105" y="730" width="300" height="45" rx="10"/><rect class="tile" x="450" y="730" width="300" height="45" rx="10"/><rect class="tile" x="795" y="730" width="300" height="45" rx="10"/>
+<text class="math" x="255" y="762" text-anchor="middle">O(k) · KV-cache</text><text class="math" x="600" y="762" text-anchor="middle">O(k) · один токен</text><text class="math" x="945" y="762" text-anchor="middle">O(L²) · вся длина</text>
+<path class="arrow" d="M600 792 V830"/>
+<rect x="300" y="842" width="600" height="58" rx="29" class="green"/>
+<text class="body" x="600" y="879" text-anchor="middle" font-style="italic">Можно ли переносить только N чисел?</text>
+<path class="arrow" d="M600 902 V940"/>
+<!-- card 3 -->
+<rect class="card" x="55" y="950" width="1090" height="330" rx="22"/>
+<rect x="75" y="970" width="1050" height="55" rx="15" class="band"/>
+<circle cx="112" cy="997" r="22" fill="#0f766e"/><text class="num" x="112" y="1005" text-anchor="middle">03</text>
+<text class="head" x="155" y="1008">Состояние фиксированной размерности</text>
+<g text-anchor="middle">
+<text class="small" x="250" y="1065">uₖ₋₂</text><text class="small" x="600" y="1065">uₖ₋₁</text><text class="small" x="950" y="1065">uₖ</text>
+<path class="arrow" d="M250 1075 V1095"/><path class="arrow" d="M600 1075 V1095"/><path class="arrow" d="M950 1075 V1095"/>
+<rect class="tile" x="165" y="1100" width="170" height="60" rx="12"/><rect class="tile" x="515" y="1100" width="170" height="60" rx="12"/><rect class="tile" x="865" y="1100" width="170" height="60" rx="12"/>
+<text class="math" x="250" y="1140">zₖ₋₂</text><text class="math" x="600" y="1140">zₖ₋₁</text><text class="math" x="950" y="1140">zₖ</text>
+<path class="arrow" d="M335 1130 H505"/><path class="arrow" d="M685 1130 H855"/>
+</g>
+<rect x="105" y="1180" width="990" height="48" rx="10" class="band"/>
+<text class="math" x="600" y="1213" text-anchor="middle">zₖ = f(zₖ₋₁, uₖ) · yₖ = g(zₖ) · zₖ ∈ ℝᴺ</text>
+<rect class="tile" x="105" y="1240" width="465" height="28" rx="8"/><rect class="tile" x="630" y="1240" width="465" height="28" rx="8"/>
+<text class="small" x="337" y="1262" text-anchor="middle">Память O(N), фиксированный размер</text><text class="small" x="862" y="1262" text-anchor="middle">Цена: возможная потеря информации</text>
+<path class="arrow" d="M600 1282 V1320"/>
+<rect x="300" y="1330" width="600" height="58" rx="29" class="green"/>
+<text class="body" x="600" y="1367" text-anchor="middle" font-style="italic">Какую потерю считать допустимой?</text>
+<path class="arrow" d="M600 1390 V1420"/>
+<!-- card 4 -->
+<rect class="card" x="55" y="1430" width="1090" height="220" rx="22"/>
+<rect x="75" y="1450" width="1050" height="55" rx="15" class="band"/>
+<circle cx="112" cy="1477" r="22" fill="#0f766e"/><text class="num" x="112" y="1485" text-anchor="middle">04</text>
+<text class="head" x="155" y="1488">HiPPO · проекция истории</text>
+<rect class="green" x="200" y="1520" width="800" height="62" rx="12"/>
+<text class="math" x="600" y="1560" text-anchor="middle">z*(t) = arg min ‖uₜ − Φₜz‖²μₜ</text>
+<g text-anchor="middle"><text class="body" x="250" y="1620">HiPPO · проекция</text><text class="body" x="600" y="1620">SSM · динамика</text><text class="body" x="950" y="1620">Mamba · селективность</text></g>
+</svg>

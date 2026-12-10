@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+<title id="title">Mamba — A State Space Model</title><desc id="desc">A flowing multicolour signal representing a sequence passing through a state-space model.</desc>
+<defs><linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f05a32"/><stop offset=".25" stop-color="#f2b632"/><stop offset=".52" stop-color="#35a86b"/><stop offset=".78" stop-color="#20a6a8"/><stop offset="1" stop-color="#2474b8"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101c29"/><stop offset="1" stop-color="#172b3a"/></linearGradient></defs>
+<rect width="1200" height="280" rx="18" fill="url(#bg)"/>
+<path d="M-20 142 C80 30 150 245 260 140 S430 45 540 140 S710 238 820 140 S1000 48 1100 140 S1190 180 1230 105" fill="none" stroke="url(#wave)" stroke-width="76" stroke-linecap="round"/>
+<path d="M-20 142 C80 30 150 245 260 140 S430 45 540 140 S710 238 820 140 S1000 48 1100 140 S1190 180 1230 105" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="23" stroke-linecap="round"/>
+<rect x="420" y="55" width="360" height="68" rx="14" fill="#101c29" fill-opacity=".72"/>
+<text x="600" y="101" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="700" text-anchor="middle">Mamba</text>
+<rect x="320" y="165" width="560" height="58" rx="12" fill="#101c29" fill-opacity=".76"/>
+<text x="600" y="204" fill="#fff" font-family="Arial,sans-serif" font-size="30" letter-spacing="3" text-anchor="middle">A STATE SPACE MODEL</text>
+</svg>

@@ -1,11 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
-<title id="title">Mamba — A State Space Model</title><desc id="desc">A flowing multicolour signal representing a sequence passing through a state-space model.</desc>
-<defs><linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f05a32"/><stop offset=".25" stop-color="#f2b632"/><stop offset=".52" stop-color="#35a86b"/><stop offset=".78" stop-color="#20a6a8"/><stop offset="1" stop-color="#2474b8"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101c29"/><stop offset="1" stop-color="#172b3a"/></linearGradient></defs>
-<rect width="1200" height="280" rx="18" fill="url(#bg)"/>
-<path d="M-20 142 C80 30 150 245 260 140 S430 45 540 140 S710 238 820 140 S1000 48 1100 140 S1190 180 1230 105" fill="none" stroke="url(#wave)" stroke-width="76" stroke-linecap="round"/>
-<path d="M-20 142 C80 30 150 245 260 140 S430 45 540 140 S710 238 820 140 S1000 48 1100 140 S1190 180 1230 105" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="23" stroke-linecap="round"/>
-<rect x="420" y="55" width="360" height="68" rx="14" fill="#101c29" fill-opacity=".72"/>
-<text x="600" y="101" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="700" text-anchor="middle">Mamba</text>
-<rect x="320" y="165" width="560" height="58" rx="12" fill="#101c29" fill-opacity=".76"/>
-<text x="600" y="204" fill="#fff" font-family="Arial,sans-serif" font-size="30" letter-spacing="3" text-anchor="middle">A STATE SPACE MODEL</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1065" height="132" viewBox="0 0 1065 132" role="img" aria-labelledby="title desc">
+  <title id="title">Mamba — A State Space Model</title>
+  <desc id="desc">Сигнал проходит через модель в пространстве состояний.</desc>
+  <defs>
+    <linearGradient id="ribbon" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#f5522c"/>
+      <stop offset=".23" stop-color="#f79514"/>
+      <stop offset=".38" stop-color="#efc61b"/>
+      <stop offset=".57" stop-color="#4ab94d"/>
+      <stop offset=".72" stop-color="#00a989"/>
+      <stop offset=".89" stop-color="#008dbc"/>
+      <stop offset="1" stop-color="#0064b1"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="1065" height="132" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1065" height="132" fill="#101b27"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M308 67 C367 67 380 32 449 32 S553 101 635 101 S733 31 819 31 S913 93 977 93 S1052 51 1101 44" stroke="url(#ribbon)" stroke-width="46"/>
+      <path d="M308 67 C367 67 380 32 449 32 S553 101 635 101 S733 31 819 31 S913 93 977 93 S1052 51 1101 44" stroke="#fff" stroke-opacity=".18" stroke-width="15"/>
+    </g>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+    <text x="36" y="66" fill="white" font-size="44" font-weight="700">Mamba</text>
+    <text x="38" y="96" fill="#d2dce6" font-size="15.5" font-weight="500" letter-spacing="2.1" textLength="208" lengthAdjust="spacingAndGlyphs">A STATE SPACE MODEL</text>
+  </g>
 </svg>

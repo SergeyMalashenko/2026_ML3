@@ -11,7 +11,7 @@ from vision_runtime import get_bear, channel_trace
 
 def _label(fig,x,y,text,color,size=11.4,align="left",bold=False):
     return fig.text(x, y, text, ha=align, va='center', fontsize=size,
-                    color=color, weight='semibold' if bold else 'normal')
+                    color=color, weight='bold' if bold else 'normal')
 
 
 def _rule(fig, y, p):

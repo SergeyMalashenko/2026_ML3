@@ -162,7 +162,7 @@ def plot_signal_spectrum(
         "xtick.color": p["muted"],
         "ytick.color": p["muted"],
         "axes.linewidth": 0.8,
-        "axes.titleweight": "semibold",
+        "axes.titleweight": "bold",
         "axes.titlesize": 11,
         "figure.facecolor": p["bg"],
         "axes.facecolor": p["bg"],
@@ -176,7 +176,7 @@ def plot_signal_spectrum(
         ax_freq = fig.add_axes([0.085, 0.105, 0.88, 0.285])
         axes = (ax_time, ax_freq)
         fig.text(0.085, 0.968, "Синтетический сигнал", fontsize=17,
-                 fontweight="semibold", va="top")
+                 fontweight="bold", va="top")
         cutoff_label = "" if cutoff is None else f"   ·   полоса до {cutoff:g} Гц"
         fig.text(0.085, 0.912,
                  f"WhiteSignal   ·   {values.size} отсчётов   ·   шаг {dt * 1000:g} мс"

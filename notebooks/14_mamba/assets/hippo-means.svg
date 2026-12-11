@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="404" viewBox="0 0 1120 404"
+     role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#5d7086">
+  <title id="title">Точные средние для линейного сигнала</title>
+  <desc id="desc">Для сигнала u(t) = t при t = 1 оба средних равны 0,5. Среднее по последней секунде (LegT) растёт со скоростью 1, среднее с начала записи (LegS) — со скоростью 0,5.</desc>
+  <rect width="1120" height="404" fill="#fff"/>
+  <text x="90" y="34" font-size="20" font-weight="bold" fill="#233449">Точные средние для линейного сигнала</text>
+  <text x="1080" y="34" text-anchor="end">Ширина окна LegT  ·  θ = 1 с</text>
+
+  <path d="M90 76H870 M90 160H870 M90 244H870 M90 328H870" fill="none" stroke="#d5dfea"/>
+  <g text-anchor="end" font-size="14">
+    <text x="76" y="81">3</text>
+    <text x="76" y="165">2</text>
+    <text x="76" y="249">1</text>
+    <text x="76" y="333">0</text>
+  </g>
+  <g text-anchor="middle" font-size="14">
+    <text x="90" y="352">0</text>
+    <text x="350" y="352">1</text>
+    <text x="610" y="352">2</text>
+    <text x="870" y="352">3</text>
+    <text x="480" y="385" font-size="15">Текущее время <tspan font-style="italic">t</tspan>, с</text>
+    <text transform="translate(34 202) rotate(-90)" font-size="15">Значение</text>
+  </g>
+
+  <g fill="none">
+    <path d="M90 328L870 76" stroke="#5d7086" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M90 328L870 202" stroke="#3166b0" stroke-width="3.5"/>
+    <path d="M350 286L870 118" stroke="#0d846f" stroke-width="3.5"/>
+    <path d="M350 286V328" stroke="#5d7086" stroke-dasharray="4 4" stroke-width="1.4"/>
+  </g>
+  <g font-size="17">
+    <text x="890" y="81">Вход  ·  <tspan font-style="italic">u(t) = t</tspan></text>
+    <text x="890" y="123" fill="#0d846f"><tspan font-weight="bold">LegT</tspan>  ·  <tspan font-style="italic">t</tspan> − 0,5</text>
+    <text x="890" y="207" fill="#3166b0"><tspan font-weight="bold">LegS</tspan>  ·  <tspan font-style="italic">t</tspan>/2</text>
+  </g>
+  <text x="890" y="146">За последнюю секунду</text>
+  <text x="890" y="230">С начала записи</text>
+  <circle cx="350" cy="286" r="6" fill="#233449" stroke="#fff" stroke-width="1.5"/>
+  <text x="365" y="307" fill="#233449" font-size="16">(1; 0,5)</text>
+</svg>
